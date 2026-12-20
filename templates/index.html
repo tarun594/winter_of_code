@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System, Network & Input Monitor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>System, Network &amp; Input Monitor</h1>
+            <p class="subtitle">Live SQLite telemetry across Scapy, psutil, and pynput</p>
+        </div>
+        <div class="status-group">
+            <span id="status-badge" class="badge badge-warn">Connecting...</span>
+            <span id="queue-badge" class="badge">Queue: 0</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Summary Cards -->
+        <section class="cards">
+            <div class="card">
+                <span class="card-label">Recent Packets</span>
+                <strong id="network-count" class="card-value">0</strong>
+            </div>
+            <div class="card">
+                <span class="card-label">Tracked Processes</span>
+                <strong id="system-count" class="card-value">0</strong>
+            </div>
+            <div class="card">
+                <span class="card-label">Input Events</span>
+                <strong id="input-count" class="card-value">0</strong>
+            </div>
+            <div class="card">
+                <span class="card-label">Target Domain Alerts</span>
+                <strong id="domain-alert-count" class="card-value">0</strong>
+            </div>
+        </section>
+
+        <!-- Input Events Panel -->
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Input Events (Keyboard &amp; Mouse)</h2>
+                <div class="controls">
+                    <input
+                        type="number"
+                        id="pid-filter"
+                        placeholder="Filter by PID..."
+                        min="1"
+                    />
+                    <button id="clear-pid-btn" type="button">Clear</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>PID</th>
+                            <th>Device</th>
+                            <th>Event</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="input-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Network & System Panels -->
+        <div class="grid-two">
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Network Traffic (Scapy)</h2>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Protocol</th>
+                                <th>Source &rarr; Destination</th>
+                                <th>Domain</th>
+                                <th>Bytes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="network-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+<section class="panel">
+    <div class="panel-header">
+        <h2>Network History</h2>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Protocol</th>
+                    <th>Source &rarr; Destination</th>
+                    <th>Domain</th>
+                    <th>Bytes</th>
+                </tr>
+            </thead>
+            <tbody id="network-history-tbody"></tbody>
+        </table>
+    </div>
+
+    <div class="panel-actions">
+        <button id="load-network-older" disabled>
+            Load Older
+        </button>
+    </div>
+</section>
+
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Process Metrics (psutil)</h2>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>PID</th>
+                                <th>Process</th>
+                                <th>CPU %</th>
+                                <th>Memory %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="system-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
